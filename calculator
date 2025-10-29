@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kalkulator Urlopu</title>
+    <style>
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+            margin: 20px;
+            background-color: #f4f4f4;
+            color: #333;
+        }
+        .container {
+            max-width: 400px;
+            margin: 0 auto;
+            padding: 20px;
+            background-color: #ffffff;
+            border-radius: 8px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+        label {
+            font-weight: bold;
+            display: block;
+            margin-bottom: 8px;
+        }
+        input[type="date"] {
+            width: 95%;
+            padding: 8px;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+            margin-bottom: 15px;
+        }
+        #wyniki {
+            margin-top: 20px;
+            padding-top: 15px;
+            border-top: 1px solid #eee;
+        }
+        #wyniki p {
+            margin: 5px 0;
+            font-size: 1.1em;
+        }
+        strong {
+            color: #005a9c;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <h3>Kalkulator urlopu</h3>
+        <p>Podaj datę rozpoczęcia urlopu (np. datę porodu), aby zobaczyć, kiedy się zakończy.</p>
+        
+        <label for="startDate">Wybierz datę rozpoczęcia:</label>
+        <input type="date" id="startDate" onchange="obliczUrlop()">
+
+        <div id="wyniki">
+            </div>
+    </div>
+
+    <script>
+        function obliczUrlop() {
+            // Pobierz datę z kalendarza
+            let dataPoczatkowa = new Date(document.getElementById('startDate').value);
+            
+            // Sprawdź, czy data jest poprawna
+            if (isNaN(dataPoczatkowa.getTime())) {
+                document.getElementById('wyniki').innerHTML = "<p>Proszę wybrać poprawną datę.</p>";
+                return;
+            }
+
+            // --- TUTAJ MOŻESZ ZMIENIĆ DŁUGOŚĆ URLOPU ---
+            // Zmiana na 19 tygodni (wymóg hiszpański z poprzedniego pytania)
+            // 19 tygodni * 7 dni = 133 dni
+            let iloscDniUrlopu = 133; 
+
+            // Jeśli chcesz polski urlop macierzyński (20 tyg = 140 dni):
+            // let iloscDniUrlopu = 140; 
+            
+            // Jeśli chcesz polski urlop macierzyński + rodzicielski (52 tyg = 364 dni):
+            // let iloscDniUrlopu = 364; 
+            // --- KONIEC EDYCJI ---
+
+            let dataKoncowa = new Date(dataPoczatkowa);
+            dataKoncowa.setDate(dataPoczatkowa.getDate() + iloscDniUrlopu - 1); // Odejmujemy 1, bo pierwszy dzień urlopu jest wliczany
+
+            // Formatowanie daty do wyświetlenia (np. "29 października 2025")
+            const opcjeFormatowania = { year: 'numeric', month: 'long', day: 'numeric' };
+            let formatDatyKoncowej = dataKoncowa.toLocaleDateString('pl-PL', opcjeFormatowania);
+
+            // Wyświetl wynik
+            document.getElementById('wyniki').innerHTML = 
+                `<p>Urlop potrwa <strong>${iloscDniUrlopu} dni</strong>.</p>` +
+                `<p>Twój ostatni dzień urlopu to: <strong>${formatDatyKoncowej}</strong></p>`;
+        }
+    </script>
+
+</body>
+</html>
